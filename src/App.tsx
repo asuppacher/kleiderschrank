@@ -4,7 +4,6 @@ import { initStore, useAppState } from './state/store';
 import { DialogHost } from './ui/components/Dialogs';
 import { TabBar } from './ui/components/TabBar';
 import { UpdateBanner } from './ui/components/UpdateBanner';
-import { Header } from './ui/components/Header';
 import { currentPath, lastTabPath, parseRoute, rememberTabPath, tabOf, useRoute, type Route, type TabId } from './ui/router';
 import { SettingsScreen } from './ui/screens/SettingsScreen';
 import { CategoryManager } from './ui/screens/CategoryManager';
@@ -12,19 +11,9 @@ import { ColorManager } from './ui/screens/ColorManager';
 import { AddFlow } from './ui/screens/AddFlow';
 import { CollectionTab } from './ui/screens/CollectionTab';
 import { DataSection } from './ui/screens/DataSection';
+import { DiceTab } from './ui/screens/DiceTab';
 
 const TABS: TabId[] = ['collection', 'add', 'dice', 'settings'];
-
-function Placeholder({ title }: { title: string }) {
-  return (
-    <div className="screen">
-      <Header title={title} />
-      <div className="scroll">
-        <p className="empty">{t.placeholder.comingSoon}</p>
-      </div>
-    </div>
-  );
-}
 
 function SettingsTab({ route }: { route: Route }) {
   const [, section, id] = route.parts;
@@ -40,7 +29,7 @@ function TabContent({ tab, route }: { tab: TabId; route: Route }) {
     case 'add':
       return <AddFlow />;
     case 'dice':
-      return <Placeholder title={t.tabs.dice} />;
+      return <DiceTab parts={route.parts} />;
     case 'settings':
       return <SettingsTab route={route} />;
   }
