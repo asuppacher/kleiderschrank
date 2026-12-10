@@ -438,3 +438,12 @@ button.row:active { background: var(--surface-2); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
+
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 6px;
+}
+.action-row .btn { padding: 0 6px; gap: 6px; }
+.action-row .btn svg { width: 17px; height: 17px; }

@@ -6,6 +6,10 @@ import { t } from './i18n';
 import { useEffect } from 'react';
 import { initStore, useAppState } from './state/store';
 import { DialogHost } from './ui/components/Dialogs';
+import { SettingsScreen } from './ui/screens/SettingsScreen';
+import { CategoryManager } from './ui/screens/CategoryManager';
+import { ColorManager } from './ui/screens/ColorManager';
+import type { Route } from './ui/router';
 
 function Placeholder({ title }: { title: string }) {
   return (
@@ -16,6 +20,13 @@ function Placeholder({ title }: { title: string }) {
       </div>
     </div>
   );
+}
+
+function SettingsTab({ route }: { route: Route }) {
+  const [, section, id] = route.parts;
+  if (section === 'categories') return <CategoryManager key={id ?? 'root'} categoryId={id ?? null} />;
+  if (section === 'colors') return <ColorManager />;
+  return <SettingsScreen />;
 }
 
 export function App() {
@@ -43,7 +54,7 @@ export function App() {
       {tab === 'collection' && <Placeholder title={t.tabs.collection} />}
       {tab === 'add' && <Placeholder title={t.tabs.add} />}
       {tab === 'dice' && <Placeholder title={t.tabs.dice} />}
-      {tab === 'settings' && <Placeholder title={t.tabs.settings} />}
+      {tab === 'settings' && <SettingsTab route={route} />}
       <TabBar />
       <DialogHost />
     </div>
