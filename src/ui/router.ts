@@ -68,3 +68,31 @@ export function goBack(fallback: string): void {
 export function currentPath(): string {
   return window.location.hash.replace(/^#\/?/, '');
 }
+
+/** Tabs of the app; each keeps its own last location. */
+export type TabId = 'collection' | 'add' | 'dice' | 'settings';
+
+export function tabOf(parts: string[]): TabId {
+  switch (parts[0]) {
+    case 'add':
+      return 'add';
+    case 'dice':
+      return 'dice';
+    case 'settings':
+      return 'settings';
+    default:
+      return 'collection';
+  }
+}
+
+export const tabRoots: Record<TabId, string> = { collection: '', add: 'add', dice: 'dice', settings: 'settings' };
+
+const lastPathPerTab = new Map<TabId, string>();
+
+export function rememberTabPath(tab: TabId, path: string) {
+  lastPathPerTab.set(tab, path);
+}
+
+export function lastTabPath(tab: TabId): string {
+  return lastPathPerTab.get(tab) ?? tabRoots[tab];
+}
