@@ -189,6 +189,30 @@ export const de = {
     secondary: 'Sekundärfarbe',
     category: 'Kategorie',
   },
+  backup: {
+    export: 'Exportieren',
+    exportHint: 'Sichert alles als ZIP-Datei (Daten + Bilder) – z. B. in iCloud Drive.',
+    import: 'Importieren',
+    importHint: 'Stellt alles aus einer Export-ZIP-Datei wieder her.',
+    preparing: 'Export wird vorbereitet …',
+    readyTitle: 'Export bereit',
+    readyInfo: (items: number, size: string) => `${items === 1 ? '1 Teil' : `${items} Teile`} · ${size}`,
+    share: 'Teilen / In Dateien sichern',
+    download: 'Herunterladen',
+    shareHint: 'Tipp: Im Teilen-Menü „In Dateien sichern“ wählen und z. B. iCloud Drive als Ort nehmen.',
+    reading: 'ZIP-Datei wird geprüft …',
+    importTitle: 'Alles ersetzen?',
+    importMessage: (items: number, categories: number, current: number) =>
+      `Der Import enthält ${items === 1 ? '1 Teil' : `${items} Teile`} und ${categories} Kategorien.\n\n` +
+      `Alle vorhandenen Daten${current ? ` (${current === 1 ? '1 Teil' : `${current} Teile`})` : ''} werden dabei ersetzt. ` +
+      'Tipp: Exportiere vorher deinen aktuellen Stand.',
+    importConfirm: 'Ersetzen',
+    importing: 'Import läuft …',
+    imported: (n: number) => `Import abgeschlossen: ${n === 1 ? '1 Teil' : `${n} Teile`}`,
+    importFailed: 'Import nicht möglich',
+    exportFailed: 'Export nicht möglich',
+    keepOpen: 'Bitte die App geöffnet lassen.',
+  },
   sample: {
     load: 'Beispieldaten laden',
     loadHint: 'Legt 60 Beispielteile mit Platzhalterbildern an – zum Ausprobieren. Sie lassen sich jederzeit wieder entfernen.',
