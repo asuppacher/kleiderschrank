@@ -27,6 +27,10 @@ export const de = {
     available: 'Eine neue Version ist verfügbar.',
     reload: 'Aktualisieren',
   },
+  errors: {
+    storage: 'Der Speicher konnte nicht geöffnet werden.',
+    generic: 'Das hat nicht geklappt.',
+  },
   placeholder: {
     comingSoon: 'Dieser Bereich wird gerade gebaut.',
   },
