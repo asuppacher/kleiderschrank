@@ -5,6 +5,16 @@ sortiert in einem frei änderbaren Kategorienbaum – und ein Würfel, der zufä
 
 Alle Daten bleiben lokal auf dem Gerät (IndexedDB). Sicherung über „Exportieren“ (ZIP).
 
+## Auf dem iPhone installieren
+
+1. Die veröffentlichte Adresse (GitHub Pages) in **Safari** öffnen.
+2. Teilen-Symbol › **Zum Home-Bildschirm**.
+3. Die App vom Homescreen starten – sie läuft dann wie eine eigene App, auch offline.
+
+Wichtig: Die Daten liegen nur auf dem Gerät. Regelmäßig unter *Einstellungen › Exportieren*
+eine Sicherung anlegen (z. B. in iCloud Drive). Wer die App vom Homescreen löscht, löscht auch
+ihre Daten.
+
 ## Entwicklung
 
 ```bash
