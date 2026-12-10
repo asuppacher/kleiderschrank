@@ -35,6 +35,7 @@ export function CategoryPicker({
     <Sheet
       title={parent ? parent.name : title}
       onClose={onClose}
+      scrollKey={parentId}
       headerLeft={
         parent ? (
           <button
