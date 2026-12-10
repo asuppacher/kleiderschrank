@@ -530,3 +530,107 @@ button.row:active { background: var(--surface-2); }
 }
 .pick-area .big-icon { width: 54px; height: 54px; color: var(--text-faint); margin-bottom: 10px; }
 .pick-area p { margin: 14px 0 0; font-size: 14px; line-height: 1.5; }
+
+.thumb { width: 100%; height: 100%; border-radius: 10px; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; }
+
+.tree { margin: 0 16px; background: var(--surface-2); border-radius: var(--radius); padding: 4px 0; }
+.tree-row { display: flex; align-items: center; min-height: 44px; padding-right: 10px; }
+.tree-toggle {
+  width: 32px; height: 40px; border: 0; background: none; color: var(--text-faint);
+  display: flex; align-items: center; justify-content: center; flex: none;
+}
+.tree-toggle svg { width: 16px; height: 16px; }
+.tree-label {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
+  border: 0; background: none; color: var(--text); text-align: left; min-height: 40px; padding: 0;
+}
+.tree-label .grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-label .meta { color: var(--text-faint); font-size: 13px; }
+.tick {
+  width: 22px; height: 22px; border-radius: 7px; flex: none;
+  border: 1.5px solid var(--text-faint);
+  display: flex; align-items: center; justify-content: center;
+}
+.tick svg { width: 15px; height: 15px; stroke-width: 2.6; }
+.tick.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.tick.on.inherited { background: transparent; color: var(--accent); border-color: var(--accent); }
+.tick.excluded { border-color: var(--danger); color: var(--danger); }
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px 10px;
+  padding: 0 6px 0 12px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--text-faint);
+  flex: none;
+}
+.search > svg { width: 19px; height: 19px; flex: none; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.search input::-webkit-search-cancel-button { display: none; }
+.search input::placeholder { color: var(--text-faint); }
+.search button {
+  width: 32px; height: 32px; border: 0; background: none; color: var(--text-dim);
+  display: flex; align-items: center; justify-content: center;
+}
+.search button svg { width: 18px; height: 18px; }
+.chips { flex: none; }
+.count-line { color: var(--text-faint); font-size: 13px; padding: 0 16px 8px; flex: none; }
+.grid-row {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: grid;
+}
+.grid-cell {
+  border: 0;
+  padding: 0;
+  background: none;
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+}
+.grid-cell:active { opacity: 0.75; }
+
+.detail-picture {
+  height: 56vh;
+  min-height: 260px;
+  margin: 0 12px;
+  border-radius: 18px;
+  padding: 14px;
+}
+.detail-body { padding: 18px 20px 32px; }
+.detail-title { margin: 0 0 10px; font-size: 24px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; }
+.badge-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+}
+.badge-pill.vintage { color: var(--accent); border-color: rgba(233, 220, 195, 0.45); }
+.detail-colors { display: flex; flex-wrap: wrap; gap: 12px 28px; margin: 20px 0 18px; }
+.detail-color { display: flex; align-items: center; gap: 10px; }
+.detail-color .sub { font-size: 12px; color: var(--text-faint); }
+.detail-path { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 14px; color: var(--text-dim); }
+.detail-path button { border: 0; background: none; color: var(--text-dim); padding: 4px 2px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.detail-path .sep { margin: 0 4px; color: var(--text-faint); }
+.detail-actions { display: flex; gap: 10px; margin-top: 26px; }
+.detail-actions .btn { flex: 1; }

@@ -11,6 +11,7 @@ import { CategoryManager } from './ui/screens/CategoryManager';
 import { ColorManager } from './ui/screens/ColorManager';
 import { AddFlow } from './ui/screens/AddFlow';
 import { CollectionTab } from './ui/screens/CollectionTab';
+import { DataSection } from './ui/screens/DataSection';
 
 const TABS: TabId[] = ['collection', 'add', 'dice', 'settings'];
 
@@ -29,7 +30,7 @@ function SettingsTab({ route }: { route: Route }) {
   const [, section, id] = route.parts;
   if (section === 'categories') return <CategoryManager key={id ?? 'root'} categoryId={id ?? null} />;
   if (section === 'colors') return <ColorManager />;
-  return <SettingsScreen />;
+  return <SettingsScreen dataSection={<DataSection />} />;
 }
 
 function TabContent({ tab, route }: { tab: TabId; route: Route }) {

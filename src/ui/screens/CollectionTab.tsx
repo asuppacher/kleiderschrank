@@ -1,36 +1,42 @@
-import { useRef } from 'react';
-import { displayName } from '../../domain/itemText';
-import { t } from '../../i18n';
-import { useAppState } from '../../state/store';
-import { Header } from '../components/Header';
-import { navigate } from '../router';
+import { useRef, useState } from 'react';
+import type { ItemFilter } from '../../data/types';
+import { emptyFilter } from '../../data/types';
+import { CollectionScreen } from './CollectionScreen';
+import { ItemDetail } from './ItemDetail';
 import { ItemEditScreen } from './ItemEditScreen';
 
-/** Routes of the collection tab: "" | "c/<categoryId>" | "item/<id>" | "item/<id>/edit". */
+/**
+ * Routes of the collection tab: "" | "c/<categoryId>" | "item/<id>" | "item/<id>/edit".
+ * The grid stays mounted below detail and edit, so its scroll position is kept.
+ */
 export function CollectionTab({ parts }: { parts: string[] }) {
   const lastCategory = useRef<string | null>(null);
+  const [filter, setFilter] = useState<ItemFilter>(emptyFilter);
+  const [query, setQuery] = useState('');
   if (parts[0] === 'c') lastCategory.current = parts[1] ?? null;
   if (parts.length === 0) lastCategory.current = null;
-  const back = lastCategory.current ? `c/${lastCategory.current}` : '';
+  const categoryPath = lastCategory.current ? `c/${lastCategory.current}` : '';
+  const itemId = parts[0] === 'item' ? parts[1] : undefined;
+  const editing = itemId && parts[2] === 'edit';
 
-  const { items } = useAppState();
   return (
     <>
-      <div className="screen">
-        <Header title={t.tabs.collection} />
-        <div className="scroll">
-          <div className="list">
-            {items.map((i) => (
-              <button key={i.id} type="button" className="row" onClick={() => navigate(`item/${i.id}/edit`)}>
-                <span className="grow title">{displayName(i)}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-      {parts[0] === 'item' && parts[1] && (
+      <CollectionScreen
+        key={lastCategory.current ?? 'root'}
+        categoryId={lastCategory.current}
+        filter={filter}
+        onFilterChange={setFilter}
+        query={query}
+        onQueryChange={setQuery}
+      />
+      {itemId && !editing && (
         <div className="layer">
-          <ItemEditScreen key={parts[1]} itemId={parts[1]} backTo={back} afterDelete={back} />
+          <ItemDetail key={itemId} itemId={itemId} backTo={categoryPath} editPath={`item/${itemId}/edit`} afterDelete={categoryPath} />
+        </div>
+      )}
+      {itemId && editing && (
+        <div className="layer">
+          <ItemEditScreen key={itemId} itemId={itemId} backTo={`item/${itemId}`} afterDelete={categoryPath} />
         </div>
       )}
     </>
