@@ -57,7 +57,7 @@ function TemplatesSheet({
     <Sheet title={t.dice.manageTemplates} onClose={onClose}>
       {templates.length === 0 && <p className="hint">{t.dice.noTemplates}</p>}
       {templates.map((tpl) => (
-        <div key={tpl.id} className="slot-card" style={{ background: 'var(--surface-2)' }}>
+        <div key={tpl.id} className="slot-card">
           <div className="slot-head">
             <button type="button" className="link-btn label" style={{ color: 'var(--text)', textAlign: 'left', fontWeight: 650 }} onClick={() => onLoad(tpl)}>
               {tpl.name}

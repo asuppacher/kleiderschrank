@@ -175,7 +175,8 @@ Kategorien, Farben, Hintergrundfarbe, Exportieren, Importieren, Beispieldaten la
 - **Hosting:** GitHub Pages (Deploy über GitHub Actions aus `main`).
 - **Sprache:** Oberfläche Deutsch, Code und Bezeichner Englisch. Texte zentral in
   `src/i18n/de.ts`.
-- **Design:** dunkel, ruhig, die Bilder stehen im Mittelpunkt.
+- **Design:** helles Beige mit schwarzer Schrift, ruhig, die Bilder stehen im Mittelpunkt
+  (Hauptknöpfe schwarz mit beiger Schrift). Der Bildhintergrund bleibt eine eigene Einstellung.
 
 ## Arbeitsregeln
 

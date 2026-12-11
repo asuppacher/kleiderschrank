@@ -22,7 +22,7 @@ const page = await browser.newPage();
 for (const t of targets) {
   await page.setViewportSize({ width: t.size, height: t.size });
   await page.setContent(
-    `<html><body style="margin:0;background:#000">${t.svg.replace('<svg ', `<svg width="${t.size}" height="${t.size}" `)}</body></html>`,
+    `<html><body style="margin:0;background:#f2ebde">${t.svg.replace('<svg ', `<svg width="${t.size}" height="${t.size}" `)}</body></html>`,
   );
   await page.screenshot({ path: new URL(`../public/${t.file}`, import.meta.url).pathname, omitBackground: false });
 }
