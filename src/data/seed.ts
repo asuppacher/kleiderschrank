@@ -20,10 +20,7 @@ export const START_CATEGORIES: SeedNode[] = [
         children: leaves('Langarm', 'T-Shirts (Oversized)', 'T-Shirts (Regular)', 'T-Shirts (Slim)'),
       },
       { name: 'Tanktops' },
-      {
-        name: 'Hemden',
-        children: [{ name: 'Langarm', children: leaves('Formell', 'Casual') }, { name: 'Kurzarm' }],
-      },
+      { name: 'Hemden', children: leaves('Langarm', 'Kurzarm') },
     ],
   },
   {

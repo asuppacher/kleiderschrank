@@ -40,6 +40,10 @@ export interface Repository {
   getSettings(): Promise<Settings>;
   saveSettings(settings: Settings): Promise<void>;
 
+  /** Small internal markers, e.g. which one-time data updates already ran. Kept by clearAll. */
+  getMeta(key: string): Promise<unknown>;
+  setMeta(key: string, value: unknown): Promise<void>;
+
   /** Removes all data (used before a full import). */
   clearAll(): Promise<void>;
 }

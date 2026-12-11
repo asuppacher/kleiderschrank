@@ -160,6 +160,13 @@ export class DexieRepository implements Repository {
     await this.db.settings.put({ key: 'settings', value: settings });
   }
 
+  async getMeta(key: string) {
+    return (await this.db.meta.get(key))?.value;
+  }
+  async setMeta(key: string, value: unknown) {
+    await this.db.meta.put({ key, value });
+  }
+
   async clearAll() {
     await this.db.transaction('rw', this.allTables, async () => {
       await Promise.all(

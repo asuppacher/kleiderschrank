@@ -3,6 +3,7 @@ import { repository } from '../data';
 import type { Category, Color, DiceTemplate, Item, Settings } from '../data/types';
 import { DEFAULT_SETTINGS } from '../data/types';
 import { CategoryIndex } from '../domain/categoryTree';
+import { runDataMigrations } from '../domain/migrations';
 
 /**
  * In-memory snapshot of all metadata (categories, colours, items, templates, settings).
@@ -91,6 +92,11 @@ export async function initStore(): Promise<void> {
   try {
     await repository.init();
     void repository.requestPersistence();
+    try {
+      await runDataMigrations(repository);
+    } catch (err) {
+      console.warn('Datenaktualisierung übersprungen', err); // the app must still start
+    }
     await reloadAll();
   } catch (err) {
     setState({ ...state, status: 'error', error: err instanceof Error ? err.message : String(err) });

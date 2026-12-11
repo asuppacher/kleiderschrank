@@ -70,9 +70,9 @@ Bearbeiten und Löschen.
   - Pullover: Pullover (Standard), Pullover (Strick), Hoodies
   - Shirts: Langarm, T-Shirts (Oversized), T-Shirts (Regular), T-Shirts (Slim)
   - Tanktops
-  - Hemden
-    - Langarm: Formell, Casual
-    - Kurzarm
+  - Hemden: Langarm, Kurzarm (Langarm ohne weitere Unterteilung; die frühere Aufteilung
+    Formell/Casual wird auf bestehenden Geräten einmalig zusammengeführt, siehe
+    `src/domain/migrations.ts`)
 - Unterteile
   - Lange Hosen: Jeans, Cargohosen, Stoffhosen, Anzughosen
   - Kurze Hosen

@@ -30,10 +30,11 @@ describe('start data', () => {
       'Tanktops',
       'Hemden',
     ]);
-    expect(index.childrenOf(findByPath(index, 'Oberteile', 'Hemden', 'Langarm').id).map((c) => c.name)).toEqual([
-      'Formell',
-      'Casual',
+    expect(index.childrenOf(findByPath(index, 'Oberteile', 'Hemden').id).map((c) => c.name)).toEqual([
+      'Langarm',
+      'Kurzarm',
     ]);
+    expect(index.isLeaf(findByPath(index, 'Oberteile', 'Hemden', 'Langarm').id)).toBe(true);
     expect(index.childrenOf(findByPath(index, 'Accessoires', 'Sonstiges').id).map((c) => c.name)).toEqual([
       'Krawatten',
       'Fliegen',
